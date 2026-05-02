@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥗 100 Days Diet Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #7c9a6e;
+    --sage-light: #a8c49a;
+    --sage-pale: #e8f2e4;
+    --terracotta: #c97b5b;
+    --terracotta-light: #e8a98a;
+    --cream: #faf7f2;
+    --warm-white: #fff9f3;
+    --charcoal: #2c2c2c;
+    --muted: #6b6b6b;
+    --border: #e0d8cf;
+    --breakfast-color: #f59e0b;
+    --lunch-color: #10b981;
+    --dinner-color: #6366f1;
+    --yt-color: #ff0000;
+    --ig-color: #e1306c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+  }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(135deg, #3d6b3a 0%, #5a8c57 40%, #7eb87a 70%, #a8c49a 100%);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-emoji { font-size: 56px; display: block; margin-bottom: 12px; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -1px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    margin-bottom: 12px;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 16px 28px;
+    color: #fff;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+  }
+  .stat-label { font-size: 0.75rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Filter bar */
+  .filter-bar {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .filter-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-right: 4px; }
+  .filter-btn {
+    padding: 6px 16px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--charcoal);
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+  .filter-btn.meal-btn-breakfast.active { background: var(--breakfast-color); border-color: var(--breakfast-color); }
+  .filter-btn.meal-btn-lunch.active { background: var(--lunch-color); border-color: var(--lunch-color); }
+  .filter-btn.meal-btn-dinner.active { background: var(--dinner-color); border-color: var(--dinner-color); }
+
+  /* Main table area */
+  .table-wrapper {
+    max-width: 1200px;
+    margin: 36px auto;
+    padding: 0 24px 60px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  /* Week header rows */
+  .week-header td {
+    padding: 28px 0 12px;
+    background: transparent;
+    border: none;
+  }
+  .week-badge {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--sage);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .week-badge::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 3px;
+    background: var(--sage-light);
+    border-radius: 2px;
+  }
+  .week-badge::after {
+    content: '';
+    display: inline-block;
+    width: 120px;
+    height: 3px;
+    background: var(--sage-light);
+    border-radius: 2px;
+    opacity: 0.4;
+  }
+
+  /* Meal rows */
+  .meal-row {
+    transition: background 0.15s;
+  }
+  .meal-row:hover td { background: #f5f0ea !important; }
+
+  .meal-row td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    background: var(--warm-white);
+    transition: background 0.15s;
+  }
+
+  /* First row of each day group gets rounded top */
+  .meal-row.first-of-day td:first-child {
+    border-radius: 12px 0 0 0;
+  }
+
+  /* Day cell */
+  .day-cell {
+    width: 110px;
+    text-align: center;
+    background: var(--sage-pale) !important;
+    border-left: 4px solid var(--sage-light) !important;
+  }
+  .day-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--sage);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    margin: 0 auto;
+  }
+
+  /* Meal time badge */
+  .meal-time { width: 130px; }
+  .meal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .meal-badge-breakfast { background: #fef3c7; color: #92400e; }
+  .meal-badge-lunch { background: #d1fae5; color: #065f46; }
+  .meal-badge-dinner { background: #ede9fe; color: #4c1d95; }
+
+  /* Food item */
+  .food-item {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  /* Recipe links */
+  .prep-links { width: 300px; }
+  .recipe-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    margin: 3px 4px 3px 0;
+    transition: all 0.2s;
+    border: 1.5px solid transparent;
+  }
+  .link-instagram {
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    color: #c2185b;
+    border-color: #f48fb1;
+  }
+  .link-instagram:hover {
+    background: linear-gradient(135deg, #e1306c, #c13584);
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(225,48,108,0.35);
+  }
+  .link-youtube {
+    background: #fff1f1;
+    color: #c62828;
+    border-color: #ffcdd2;
+  }
+  .link-youtube:hover {
+    background: #ff0000;
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255,0,0,0.35);
+  }
+  .link-link {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-color: #c8e6c9;
+  }
+  .link-link:hover {
+    background: #388e3c;
+    color: #fff;
+    border-color: transparent;
+  }
+  .recipe-tip {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  /* Hidden rows for filter */
+  .meal-row.hidden { display: none; }
+  .week-header.all-hidden { display: none; }
+
+  /* Progress tracker */
+  .progress-bar-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .progress-track {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .progress-label { font-size: 0.85rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .progress-bar {
+    flex: 1;
+    min-width: 200px;
+    height: 10px;
+    background: var(--border);
+    border-radius: 50px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sage-light), var(--sage));
+    border-radius: 50px;
+    width: 0;
+    animation: fill-bar 1.5s ease-out 0.5s forwards;
+  }
+  @keyframes fill-bar { to { width: 100%; } }
+  .progress-pct { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--sage); }
+
+  /* Scroll-to-top */
+  .scroll-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: #fff;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 999;
+  }
+  .scroll-top.visible { opacity: 1; }
+  .scroll-top:hover { background: var(--terracotta); transform: translateY(-2px); }
+
+  @media (max-width: 768px) {
+    .hero { padding: 40px 20px; }
+    .filter-bar { padding: 12px 16px; }
+    .table-wrapper { padding: 0 12px 40px; }
+    .day-name { writing-mode: horizontal-tb; transform: none; font-size: 0.75rem; }
+    .day-cell { width: 80px; }
+    .prep-links { width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-emoji">🥗</span>
+  <h1>100 Days Diet Challenge</h1>
+  <p class="hero-sub">Your complete meal plan journey</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">16</span><span class="stat-label">Weeks</span></div>
+    <div class="stat"><span class="stat-num">112</span><span class="stat-label">Days</span></div>
+    <div class="stat"><span class="stat-num">336</span><span class="stat-label">Meals</span></div>
+    <div class="stat"><span class="stat-num">200+</span><span class="stat-label">Recipes</span></div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Filter by:</span>
+  <button class="filter-btn active" onclick="filterMeals('all')">All Meals</button>
+  <button class="filter-btn meal-btn-breakfast" onclick="filterMeals('breakfast')">🌅 Breakfast</button>
+  <button class="filter-btn meal-btn-lunch" onclick="filterMeals('lunch')">☀️ Lunch</button>
+  <button class="filter-btn meal-btn-dinner" onclick="filterMeals('dinner')">🌙 Dinner</button>
+  <button class="filter-btn" onclick="filterMeals('haslinks')" style="margin-left:auto">🔗 Has Recipe Links</button>
+</div>
+
+<div class="table-wrapper">
+  <table id="diet-table">
+    <thead style="display:none"><tr><th>Week</th><th>Day</th><th>Meal</th><th>Food</th><th>Recipe</th></tr></thead>
+    <tbody>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 1</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"><span class="recipe-tip">💡 Detox Juice :-
+ 1 Cucumber peeled+ handful mint + handfull coainder + handfull of curry leaves + 1 inch ginger + half lemon + water = Total 500 ml Juice</span></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Wheat Dosa + Peanut Chutney</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/pudTj2bwiB0?si=6iLUFKno7sfV85Gh" target="_blank" class="recipe-link link-youtube">▶️ Peanut chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Banana Stem Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwIbe2ghHok_mN3yBLzqQgPxpq2BLQEpJVhaDk0/?igsh=YzBpMjlud3VhZGw1" target="_blank" class="recipe-link link-instagram">📸 Banana stem soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi +Soya Gravy</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/rsCPN3aMnRM?si=AmwW4xQ7UPoGLQLt" target="_blank" class="recipe-link link-youtube">▶️ Soya gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Milkshake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cx3J_7JRRXG/?igsh=OXV3cTg5NDAzMXh2" target="_blank" class="recipe-link link-instagram">📸 Fruit milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">ABC Juice</td>
+      <td class="prep-links"><span class="recipe-tip">💡 ABC Juice :-
+
+Half Apple+ Half beetroot+ 1 Carrot + water = 500 ml juice</span></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">One pot Vegrice</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cxsg8MQRXLjzsX6vqos7e3IO401CiDwx3j0aVs0/?igsh=NTNwbmlhc2d5aHBo" target="_blank" class="recipe-link link-instagram">📸 one pot Veg rice</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Poha Upma</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cwu-amuRPep/?igsh=Z3E3Mno4ajN0eTV0" target="_blank" class="recipe-link link-instagram">📸 poha upma</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Sweet Potato</td>
+      <td class="prep-links"><span class="recipe-tip">💡 Boiled</span></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Egg/Paneer gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cvam3VDuV4RH9OxwL6om2Y8hL_P7jdt5u_B9OU0/?igsh=bDlsZHh2MHhjemZk" target="_blank" class="recipe-link link-instagram">📸 Egg Gravy</a> <a href="https://www.instagram.com/reel/Cs_zXc-LsLI/?igsh=enIwM2U5czdydW5h" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Ragi Milkshake</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/blb4WFkzj00?si=Ur-h3Mcm4PKThPLP" target="_blank" class="recipe-link link-youtube">▶️ Ragi Milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Palak Peas Soup</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/JGIlF0IteRU?si=uYQuzybFJNsTH_Mj" target="_blank" class="recipe-link link-youtube">▶️ Palak peas soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Arisi Paruppu Sadam</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/9CHlucsX4SQ?si=6Vw3FLcDfoOTgVND" target="_blank" class="recipe-link link-youtube">▶️ Arisi paruppu Satham</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dates Milkshake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CuEy4lxMOach18EfPIZA_WQpCP7a_PFRwzg1VA0/?igsh=dGg0djU0bzdzbWZy" target="_blank" class="recipe-link link-instagram">📸 Dates Milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Veg Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Oats Pongal + Dal</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C8qgXRZxdPcfdnqbZnlmDBaQwOcaNDKh4r-Byw0/?igsh=MWRjOTFrajVuaWd6YQ==" target="_blank" class="recipe-link link-instagram">📸 Oats pongal</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Veg Uthappam</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/7YAjV6V5qTg?si=uDg0_sZ4g5HEEzKC" target="_blank" class="recipe-link link-youtube">▶️ Veg uttapam</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Potato kurma</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/a7UOWcwZpGg?si=8L-nM-RyfZ-SdiY_" target="_blank" class="recipe-link link-youtube">▶️ Potato Kuruma</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 2</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Protien Pink Dosa + Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DJ9IlBdSYG9/?igsh=cGVjenF6YTJ2NDI2" target="_blank" class="recipe-link link-instagram">📸 protein pink dosa</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Oats Masala Kanji</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DDg8-5vSq2F/?igsh=MW91aTFhZTE0MzZzdQ==" target="_blank" class="recipe-link link-instagram">📸 ️Oats masala kanji</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Channa Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Veg kurma</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Ct5iRKht0Pw/?igsh=MWoxcGdhYjVucXE0dQ==" target="_blank" class="recipe-link link-instagram">📸 ️Veg kuruma</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Ragi Milkshake</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/blb4WFkzj00?si=Ur-h3Mcm4PKThPLP" target="_blank" class="recipe-link link-youtube">▶️ ️Ragi milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Corn Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CzQL3agxz09MCYXuIMdI-PELfL8Sv0NYzi_hMs0/?igsh=cHN6MGx6aGJzMmxs" target="_blank" class="recipe-link link-instagram">📸 ️corn soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Curd/ Rasam Rice +Veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Poha Upda</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cwu-amuRPep/?igsh=Z3E3Mno4ajN0eTV0" target="_blank" class="recipe-link link-instagram">📸 Poha upma</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">ABC Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Samba ada + Almond chutney</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/QbPi2-4IAkI?si=q4d8qfTfbm11UPam" target="_blank" class="recipe-link link-youtube">▶️ Samba adai</a> <a href="https://www.instagram.com/reel/CtJeOuHrQKd/?igsh=MW01MHZha3YzZnhmdw==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Sprouts</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chappathi + Mushroom Gravy</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/yTU7sGI6IAE?si=n4PlPOJER8jLeF6B" target="_blank" class="recipe-link link-youtube">▶️ ️Mushroom gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dates Banana Milkshake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CzWYG0dRiWf/?igsh=MWszMGp0cWNycGFpaA==" target="_blank" class="recipe-link link-instagram">📸 ️Dates banana milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Fruit juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Tomato Rice + Veggies</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C3DcvvPPgj1/?igsh=dngxcWlzZHc0cmdq" target="_blank" class="recipe-link link-instagram">📸 Tomato rice</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Makkana Dosa + Chutney</td>
+      <td class="prep-links"><a href="https://youtu.be/BCjpc3fdMbw?si=bycQPJrTphbplcJ_" target="_blank" class="recipe-link link-youtube">▶️ ️Makhana dosa</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Paneer gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cs_zXc-LsLI/?igsh=enIwM2U5czdydW5h" target="_blank" class="recipe-link link-instagram">📸 ️paneer gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Turmeric Pepper Milk + 1 Fruit</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvpqkiTuv5e/?igsh=MWNmczYzNWtueXlsZQ==" target="_blank" class="recipe-link link-instagram">📸 ️Turmeric Pepper milk</a></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 3</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Kollu Sprouts</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Coriander Rice</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CsYONXNMn0G/?igsh=MWRhN3N5dHFreTUzbQ==" target="_blank" class="recipe-link link-instagram">📸 Coriander rice</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Wheat Dosa + Radish Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvC_289McXC/?igsh=MXh6djcwOTQ3MGR6MQ==" target="_blank" class="recipe-link link-instagram">📸 Radish chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Veg kotu</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Milkshake</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Drumstick Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CzOm_xpxhwH/?igsh=dTcyczB2MWVvcjlr" target="_blank" class="recipe-link link-instagram">📸 Drumstick soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Multigrain Dosa + Dal</td>
+      <td class="prep-links"><a href="https://youtu.be/QWMZwnWjvnc?si=j5yP2Q4bISV6E_-e" target="_blank" class="recipe-link link-youtube">▶️ Multigrain dosa</a> <a href="https://www.instagram.com/reel/C8yXFkBRXGI/?igsh=MTZoMXFqMWZwZDZybg==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Nuts</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Peas Gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cwe3vzAhGjN/?igsh=MTU2MWg1dGM0aXhxaQ==" target="_blank" class="recipe-link link-instagram">📸 Peas gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dosa + Mint Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtZVG6jrsew/?igsh=MWthZ203ejZua2xseA==" target="_blank" class="recipe-link link-instagram">📸 Mint chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Butter Milk</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Black gram Kanji + Dal + Veggies</td>
+      <td class="prep-links"><a href="https://youtu.be/v1yPClvXdyU?si=jSbT6An-n5WGLyCB" target="_blank" class="recipe-link link-youtube">▶️ Black gram kanji</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Milk + 1 Fruit</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Banana Stem Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwIbe2ghHok/?igsh=emtkcnB4bnU3bXJn" target="_blank" class="recipe-link link-instagram">📸 Banana stem soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Egg/Soya gravy</td>
+      <td class="prep-links"><a href="https://youtu.be/6P4DMik6bW0?si=UMczMlrojgaytxvn" target="_blank" class="recipe-link link-youtube">▶️ Soya gravy</a> <a href="https://www.instagram.com/reel/Cvam3VDuV4R/?igsh=MXhmMzE1M21sYmJoaQ==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dry Fig Milkshake</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Mushroom Pulav + Raita</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DDpFq_0y69k/?igsh=MWk0cHFlcmVqbTZsbg==" target="_blank" class="recipe-link link-instagram">📸 Mushroom pulav</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Almond Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtJeOuHrQKd/?igsh=MW01MHZha3YzZnhmdw==" target="_blank" class="recipe-link link-instagram">📸 Almond chutney</a></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 4</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Banana Stem Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwIbe2ghHok/?igsh=emtkcnB4bnU3bXJn" target="_blank" class="recipe-link link-instagram">📸 Banana stem soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Oats Pongal + Dal</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C8qgXRZxdPc/?igsh=c2kxaTNpdnA4YnVu" target="_blank" class="recipe-link link-instagram">📸 Oats Pongal</a> <a href="https://www.instagram.com/reel/C8yXFkBRXGI/?igsh=MTZoMXFqMWZwZDZybg==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Milkshake</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">ABC Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chappathi + Butter BeansGravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cwe3vzAhGjN/?igsh=MTU2MWg1dGM0aXhxaQ==" target="_blank" class="recipe-link link-instagram">📸 Butter bean gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Ragi Dosa + Chutney</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Curd Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies + Keerai</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Makkana Dosa + Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C9ocSN5RMTg/?igsh=dHNqNXZ6d2R6OWI0" target="_blank" class="recipe-link link-instagram">📸 Makhana dosa</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Aloo Chapathi</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CuOeugauOZn/?igsh=MW5oN3Bhdm" target="_blank" class="recipe-link link-instagram">📸 Aloo chapati</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Mint Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtZVG6jrsew/?igsh=MWthZ203ejZua2xseA==" target="_blank" class="recipe-link link-instagram">📸 Mint chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Kambu Malt</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CuyE6XPL3mu/?igsh=MWhsZmg2anJuazFidg==" target="_blank" class="recipe-link link-instagram">📸 Kambu malt</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Ghee Rice + veg Kootu</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dry Fruit Milkshake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvJM15lJEdd/?igsh=MW9lZTU2aG95bzdscA==" target="_blank" class="recipe-link link-instagram">📸 Dry fruit milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Veg Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtVdXNMJDED/?igsh=YmFldGNjc3N0dm5u" target="_blank" class="recipe-link link-instagram">📸 Veg soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Mixed Dal Dosa +Chutney</td>
+      <td class="prep-links"><a href="https://youtu.be/bXi0SNE-pzo?si=9a6agkEGCdEofL_2" target="_blank" class="recipe-link link-youtube">▶️ Mixed Dal dosa</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Oats Masala Kanji</td>
+      <td class="prep-links"><a href="https://youtu.be/0bBftwe7OJs?si=uRVhpB9mCjeDYApr" target="_blank" class="recipe-link link-youtube">▶️ Oats Kanji</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Veg Pulav + Raita</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CZwW5IGOF-Q/?igsh=MTV1MDF5c3Ntd2JheQ==" target="_blank" class="recipe-link link-instagram">📸 Veg pulav</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 5</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">ABC Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapahi + Vada Curry</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C9ti7Xryfzr/?igsh=Y3BvaG9ibmFyZW0z" target="_blank" class="recipe-link link-instagram">📸 ️vada curry</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Ragi Upma + Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C_PhPWORKYC/?igsh=YmFsOGxoZTRpYXl2" target="_blank" class="recipe-link link-instagram">📸 ️Ragi upma</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Corn Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies + Dal</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C8yXFkBRXGI/?igsh=b3FsamkzNGUwb3Br" target="_blank" class="recipe-link link-instagram">📸 ️Dal</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Poha Milkshake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvsNuWzsN3Q/?igsh=MWg3cWZyZXVmdXk2cA==" target="_blank" class="recipe-link link-instagram">📸 ️poha milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Palak/ Brokoli Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cty9THXt_QJ/?igsh=cTBuamRpZml4b3l6" target="_blank" class="recipe-link link-instagram">📸 ️Palak soup</a> <a href="https://youtu.be/o3WfGGCVDGA?si=8Ip-yEMGI3zITcaA" target="_blank" class="recipe-link link-youtube">▶️ YouTube</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi +Soya Gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CuCU7I4sRxR/?igsh=MW51ZHVtbnE1dng3Yg==" target="_blank" class="recipe-link link-instagram">📸 ️choya gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Turmeric  Milk + 1 Apple</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Black Rice Kanji + Coconut thuvayal</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/gDuGIS4nBag?si=PEpzOIlUzcd5kAZi" target="_blank" class="recipe-link link-youtube">▶️ ️Black rice kanji</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Radish Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvC_289McXC/?igsh=MTJnYWRtdHIwNnV5ag==" target="_blank" class="recipe-link link-instagram">📸 ️Radish chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Sprout Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Lemon Rice + Veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Badam Milkshake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cs3bcrVPOda/?igsh=aXQ3M3B0cTRpcnVh" target="_blank" class="recipe-link link-instagram">📸 ️Badam milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Mushroom soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DGCfXfPTyHc/?igsh=MTNsazA5MWZqMjlzNQ==" target="_blank" class="recipe-link link-instagram">📸 ️Mushroom soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Paneer/Egg  Keema Dosa</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DJrIbWVhy-7/?igsh=MWF3d2pmeXQ4NWN5Yw==" target="_blank" class="recipe-link link-instagram">📸 ️Egg keema dosa</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Kollu rice + Peanut Thuvayal</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CstJ5aitl9X/?igsh=MThvMm1ld2FldWh0Yw==" target="_blank" class="recipe-link link-instagram">📸 ️Kollu rice</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Veg Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 6</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Drumstick Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CzOm_xpxhwHMSGsEvrVAoWnGCoiXjPQpbV7Yys0/?igsh=dTcyczB2MWVvcjlr" target="_blank" class="recipe-link link-instagram">📸 Drumstick soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Vegetable Kitchadi</td>
+      <td class="prep-links"><a href="https://youtu.be/Vtie5A1dH3E?si=fvYn5WGep5WHraMB" target="_blank" class="recipe-link link-youtube">▶️ Vegetable kichadi</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Banana Milkshake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CzWYG0dRiWfRis7YL8_NpgJ6FpLm3zBjdxyaok0/?igsh=YjljbzgwN201anE1" target="_blank" class="recipe-link link-instagram">📸 Banana milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapahi + Veg Curry</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C9ti7Xryfzry_NSZFM3ybSgiWbqv_1Ij5TMROU0/?igsh=YjJtaXhpeDVza2Qy" target="_blank" class="recipe-link link-instagram">📸 Vada curry</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Curry Leaves Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtZVG6jrsewGY37EDrWDOkUZgT3258kaoGtYWY0/?igsh=MWthZ203ejZua2xseA==" target="_blank" class="recipe-link link-instagram">📸 Curry leaves chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Sweet Potato / Corn</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Millet + Veg kootu</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Pumpkin Soup</td>
+      <td class="prep-links"><a href="https://youtu.be/OEi14FZxalU?si=IW_ObbNCzeF9klvs" target="_blank" class="recipe-link link-youtube">▶️ Pumpkin soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Veg kurma</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Ct5iRKht0PwhKDMN4c4zLYAhJc376SX-bwYpM00/?igsh=OWxlNjRlY21sejhk" target="_blank" class="recipe-link link-instagram">📸 Veg kuruma</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Makkana Dosa + Radish Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C9ocSN5RMTgomj5OhBhHKCVotTt5r2Cx53eMhc0/?igsh=dHNqNXZ6d2R6OWI0" target="_blank" class="recipe-link link-instagram">📸 Makhana dosa</a> <a href="https://www.instagram.com/reel/CvC_289McXCawRBQG2NzqZLnsxcTpwbHMZ7KQU0/?igsh=MXh6djcwOTQ3MGR6MQ==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Curd Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies + Keerai</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Ragi Malt</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CsiK1iyv4XNg0AI4K_4DhOI3i9SsnerCtQ-0Yk0/?igsh=cWtkZ3Q5YjNheTQy" target="_blank" class="recipe-link link-instagram">📸 Ragi malt</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Mushroom soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtEVS0LuUJ7HCHLDV8psguHrAvwV_imjlyaRXk0/?igsh=MWJkbWtmcXBzdjJzeg==" target="_blank" class="recipe-link link-instagram">📸 Mushroom soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Paneer gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cs_zXc-LsLISbiieFZUgkJZx26ICb4CP9MkT6g0/?igsh=b2ZyazhpcjFnZ2dw" target="_blank" class="recipe-link link-instagram">📸 Paneer gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Oats Kanji</td>
+      <td class="prep-links"><a href="https://youtu.be/0bBftwe7OJs?si=vKkyPFL1g-XH4Bfy" target="_blank" class="recipe-link link-youtube">▶️ Oats Kanji</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Soya Pulav + Raita</td>
+      <td class="prep-links"><a href="https://youtu.be/_Msus6nyDFw?si=8DOPzGE4iWEXAPG-" target="_blank" class="recipe-link link-youtube">▶️ Soya pulav</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 7</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">ABC Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Mint Rice + Veggies</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CsYONXNMn0G/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Mint rice</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Ragi Dosa + Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvMEEofpPj_/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Ragi dosa</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Tomato Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CsfMeSSsnXQ/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Tomato soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Red Beans Gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwtnWJ9Rvcg/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Red bean gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dosa + Radish Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvC_289McXC/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Radish chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Sprouts</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Curd Rice + veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">3 Boiled Egg Only white</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Ragi Malt</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CsiK1iyv4XN/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Ragi malt</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chappathi + Channa Gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwtnWJ9Rvcg/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Channa gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Almond Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtJeOuHrQKd/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Almond chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Veg Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtVdXNMJDED/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Veg soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Rasam + Veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dry Fruit Shake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvJM15lJEdd/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Dry fruit shake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Moongdal Kitchadi</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtfiJZ-t6bC/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Moongdal kichadi</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi +Soya Gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CuCU7I4sRxR/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Soya chunks</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">300 ml Milk + 2 Banana</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies + Keerai</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Any Chutney</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 8</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Kollu Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CmMSETAOZvJ/?igsh=MTlscWVxejhjZm8yOA==" target="_blank" class="recipe-link link-instagram">📸 ️kollu soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Ghee Rice  + Mushroom Salad</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C09IxCVxjD8/?igsh=NWE5eWZjeXBlNzVy" target="_blank" class="recipe-link link-instagram">📸 ️Mushroom Salad</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Cinnamon pepper Milk</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwNPnTdBTg7/?igsh=MTNtOW80eHl5ZjY2bQ==" target="_blank" class="recipe-link link-instagram">📸 ️Cinnamon Pepper milk</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Soya Keema</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/3zq92xbnBhM?si=Z-8nknYkrU5NvV0M" target="_blank" class="recipe-link link-youtube">▶️ ️choya keema</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Oats Masala Kanji</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DDg8-5vSq2F/?igsh=MW91aTFhZTE0MzZzdQ==" target="_blank" class="recipe-link link-instagram">📸 ️Oats masala kanji</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Corn Salad</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cv7qrgqMq9V/?igsh=MWl0b3luNWx5djRkcw==" target="_blank" class="recipe-link link-instagram">📸 ️Egg salad</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Millet + Dal</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C8yXFkBRXGI/?igsh=b3FsamkzNGUwb3Br" target="_blank" class="recipe-link link-instagram">📸 ️Dal</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Mixed Fruit Milkshake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cx3J_7JRRXG/?igsh=OXV3cTg5NDAzMXh2" target="_blank" class="recipe-link link-instagram">📸 ️Mixed fruit milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Butter Milk</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Makhana Gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C8tBwlFyjX9/?igsh=aHp6YmlkZjZrZ3Z4" target="_blank" class="recipe-link link-instagram">📸 ️Makhana gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Curry Leaves Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DLe91oBsOlL/?igsh=MWczdW0wd2JlMnUwZw==" target="_blank" class="recipe-link link-instagram">📸 ️Curry leaves chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Fruit juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies + Keerai</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Poha Upma</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cwu-amuRPep/?igsh=Z3E3Mno4ajN0eTV0" target="_blank" class="recipe-link link-instagram">📸 ️poha upma</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Coconut Milk</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Rajma Curry</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwtnWJ9Rvcg/?igsh=OTc3MW51aHRjZGUw" target="_blank" class="recipe-link link-instagram">📸 ️Rajma curry</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Veg Pulav + Raita</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cxsg8MQRXLj/?igsh=NTNwbmlhc2d5aHBo" target="_blank" class="recipe-link link-instagram">📸 ️Veg pulav</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Rava Dosa + Peanut Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DCx_Vs5Si2c/?igsh=aWk4OTMxYmlwOWxx" target="_blank" class="recipe-link link-instagram">📸 ️Rava Dosa</a> <a href="https://youtube.com/shorts/pudTj2bwiB0?si=6iLUFKno7sfV85Gh" target="_blank" class="recipe-link link-youtube">▶️ YouTube</a></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 9</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Kollu Sprouts</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Coriander Rice</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CsYONXNMn0G/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Mint rice</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Wheat Dosa + Radish Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvC_289McXC/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Radish chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Veg kotu</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Milkshake</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Drumstick Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CzOm_xpxhwHMSGsEvrVAoWnGCoiXjPQpbV7Yys0/?igsh=dTcyczB2MWVvcjlr" target="_blank" class="recipe-link link-instagram">📸 Drumstick soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Multigrain Dosa + Dal</td>
+      <td class="prep-links"><a href="https://youtu.be/QWMZwnWjvnc?si=j5yP2Q4bISV6E_-e" target="_blank" class="recipe-link link-youtube">▶️ Multigrain Dosa</a> <a href="https://www.instagram.com/reel/C8yXFkBRXGI/?igsh=MTZoMXFqMWZwZDZybg==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Nuts</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Peas Gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cwe3vzAhGjN/?igsh=MTU2MWg1dGM0aXhxaQ==" target="_blank" class="recipe-link link-instagram">📸 Peas Gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dosa + Mint Chutney</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Butter Milk</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Black gram Kanji + Dal + Veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Milk + 1 Fruit</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Banana Stem Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwIbe2ghHok/?igsh=emtkcnB4bnU3bXJn" target="_blank" class="recipe-link link-instagram">📸 Banana stem soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Egg/Soya gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C2zv-OzRQpW/?igsh=aWttMmE3bXJwMzI4" target="_blank" class="recipe-link link-instagram">📸 Soya Gravy</a> <a href="https://www.instagram.com/reel/Cvam3VDuV4R/?igsh=MXhmMzE1M21sYmJoaQ==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dry Fig Milkshake</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Mushroom Pulav + Raita</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DDpFq_0y69k/?igsh=MWk0cHFlcmVqbTZsbg==" target="_blank" class="recipe-link link-instagram">📸 Mushroom Pulav</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Almond Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtJeOuHrQKd/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Almond chutney</a></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 10</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Channa Salad</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cv7qrgqMq9V/?igsh=MW02ZmpjeGdrdDJldg==" target="_blank" class="recipe-link link-instagram">📸 Egg salad</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Samba Pulav + Raita</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/md4JQa9Lmu0?si=4V6EC2nr3MAOEMv2" target="_blank" class="recipe-link link-youtube">▶️ ️Samba pulav</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Poha Milkshake</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/N-g0eOxWUwU?si=4ftKNkGKDpedKKeX" target="_blank" class="recipe-link link-youtube">▶️ ️Poha milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Ragi Veg Soup</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/JFBRx2KBTiA?si=1rmQQgIbUmv-xgD8" target="_blank" class="recipe-link link-youtube">▶️ Ragi veg soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapthi + Capsicum Paneer/ Egg Bhurji</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/DkXx3Jw2KGc?si=jsxQMBa-_1zsjsbb" target="_blank" class="recipe-link link-youtube">▶️ Capsicum paneer Bhurji</a> <a href="https://youtube.com/shorts/zoldbYbFqFo?si=niHSTEUHATByn_xy" target="_blank" class="recipe-link link-youtube">▶️ YouTube</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Black Chutney</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/VQpf9R6N7CY?si=9Xnh3PeA4GG4o1Rz" target="_blank" class="recipe-link link-youtube">▶️ Black chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">ABC Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Tomato Rice + Veggies</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/iTkWJXYnJl8?si=EXOWSlyZH10j5pmn" target="_blank" class="recipe-link link-youtube">▶️ ️Tomato rice</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">OatsUthappam</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/lpVOBbKlTyc?si=zSBeCB4z_dz2M7i9" target="_blank" class="recipe-link link-youtube">▶️ ️Oats Uttappam</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Palak/ Brokoli Soup</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/N56c0-D6CvE?si=AbChwCTPQBJlOuqi" target="_blank" class="recipe-link link-youtube">▶️ ️Palak soup</a> <a href="https://youtube.com/shorts/rSVsjmQyOjc?si=0mWryH4V7eF5Ls2Z" target="_blank" class="recipe-link link-youtube">▶️ YouTube</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Veg kurma</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Ct5iRKht0Pw/?igsh=OWxlNjRlY21sejhk" target="_blank" class="recipe-link link-instagram">📸 Veg kuruma</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Mushroom Salad</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/bIXJGAy-uyE?si=5c9aijKUSrROnLgm" target="_blank" class="recipe-link link-youtube">▶️ Mushroom salad</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Curd Rice + veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Ragi Malt</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/yB-8mf7Zx_I?si=SZ4_v0UCs-qbBjnt" target="_blank" class="recipe-link link-youtube">▶️ ️Ragi malt</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Veg Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Moongdal Dosa + Almond Chutney</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/ZNQwuqTNu0o?si=xYAzCnmyRyx86YQW" target="_blank" class="recipe-link link-youtube">▶️ ️Moongdal Dosa</a> <a href="https://youtube.com/shorts/N-5o1OtdtSE?si=jWpjEk1bP1dRWghD" target="_blank" class="recipe-link link-youtube">▶️ YouTube</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Poha Upma</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cwu-amuRPep/?igsh=Nm5oZGlidW50cGRy" target="_blank" class="recipe-link link-instagram">📸 ️Poha upma</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Rajma Kurma</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/PVpwFzmg8XE?si=0yelybqMPh7od_0d" target="_blank" class="recipe-link link-youtube">▶️ ️Rajma kuruma</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Veg Uthappam (1 No)</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 11</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Fruit juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Veragarisi Sadam + Dal</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C8yXFkBRXGI93Lwbh5B-hzxfbbZyWUn7wssS0U0/?igsh=b3FsamkzNGUwb3Br" target="_blank" class="recipe-link link-instagram">📸 Dal</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Ragi Dosa + Mint Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvMEEofpPj_Zv8jp8J9EgAGER43TxXFNr0y_Vo0/?igsh=MXByMW9oMDNkNmh5bg==" target="_blank" class="recipe-link link-instagram">📸 Ragi Dosa</a> <a href="https://www.instagram.com/reel/CtZVG6jrsewGY37EDrWDOkUZgT3258kaoGtYWY0/?igsh=NmVwbW5sZHFteW13" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Corn Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CzQL3agxz09MCYXuIMdI-PELfL8Sv0NYzi_hMs0/?igsh=cHN6MGx6aGJzMmxs" target="_blank" class="recipe-link link-instagram">📸 Corn Soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Veg kurma</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Ct5iRKht0PwhKDMN4c4zLYAhJc376SX-bwYpM00/?igsh=MWoxcGdhYjVucXE0dQ==" target="_blank" class="recipe-link link-instagram">📸 Veg Kuruma</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dates Milkshake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CuEy4lxMOach18EfPIZA_WQpCP7a_PFRwzg1VA0/?igsh=dGg0djU0bzdzbWZy" target="_blank" class="recipe-link link-instagram">📸 Dates Milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Kambu Malt</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CuyE6XPL3mu4_iEPCA24x1P_celX2S05iv_T0s0/?igsh=MTR1d3l1YzJwMHg5aA==" target="_blank" class="recipe-link link-instagram">📸 Kambu Malt</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies + Keerai</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Mushroom Salad</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C09IxCVxjD8JKJ4UcYkK36GhnKPGAcDjmJ0TsI0/?igsh=NWE5eWZjeXBlNzVy" target="_blank" class="recipe-link link-instagram">📸 Mushroom Salad</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Egg/Channa gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cvam3VDuV4RH9OxwL6om2Y8hL_P7jdt5u_B9OU0/?igsh=bDlsZHh2MHhjemZk" target="_blank" class="recipe-link link-instagram">📸 Egg Gravy</a> <a href="https://www.instagram.com/reel/C2wCZyhRNwCTbblbZrXYYYSfCAcVEstJqSVHBQ0/?igsh=a2VxaDBycDR1cWls" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Bottle Guard Dosa + Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DI85SdWhqhw/?igsh=MTRnamg4bjl2MzZvdQ=" target="_blank" class="recipe-link link-instagram">📸 Bottle gourd dosai</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Veg Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtVdXNMJDEDIFHVEUVPpljYxEROq4kDQ9vEvtQ0/?igsh=MWx1ZThycnZxZWxlYQ==" target="_blank" class="recipe-link link-instagram">📸 Veg Soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Moongdal Kitchadi</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtfiJZ-t6bCkztfbKxu-mb_AZU4N0x7xpdqTOc0/?igsh=MWFmc3Q0Z2NqYm16cQ==" target="_blank" class="recipe-link link-instagram">📸 Moongdal Khichdi</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Oats Milkshake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C189z-fRbTqbBYmiCx1gtYq1F3d30RUZosGMx80/?igsh=MWpmamtrMHNmZjVuaQ==" target="_blank" class="recipe-link link-instagram">📸 Oats Milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Drumstick Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CzOm_xpxhwHMSGsEvrVAoWnGCoiXjPQpbV7Yys0/?igsh=cWIxM2l5d3I3Y2ds" target="_blank" class="recipe-link link-instagram">📸 Drumstick Soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Samba Pulav + Raita</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DH7ojZLTD0Zu6_fnQTscjlqdBSJdze74NUketc0/?igsh=MXVjaHloMGZqaG04NA==" target="_blank" class="recipe-link link-instagram">📸 Samba Pulao</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Veg Uthappam (1 No)</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapahi + Dal</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C8yXFkBRXGI93Lwbh5B-hzxfbbZyWUn7wssS0U0/?igsh=b3FsamkzNGUwb3Br" target="_blank" class="recipe-link link-instagram">📸 Dal</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Sukku Malli Milk</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DI1eqxfh1aEkYDjprM1aZ1M9gaF1bK4RjeTs-k0/?igsh=ZHAzem52aml0aWw4" target="_blank" class="recipe-link link-instagram">📸 Sukku malli milk</a></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 12</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Semiya Kitchadi</td>
+      <td class="prep-links"><a href="https://youtu.be/gjEMJ48RRhE?si=oqRQfw_xCal00x4w" target="_blank" class="recipe-link link-youtube">▶️ Semiya Kitchadi</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Juice + 100 ml Milk</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapahi + Banana Stem Kootu</td>
+      <td class="prep-links"><a href="https://youtu.be/2E9LbYLTaxk?si=fWSFdtNMTUT2NTZ-" target="_blank" class="recipe-link link-youtube">▶️ Banana Steam Kootu</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dosa + Veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Mushroom soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtEVS0LuUJ7HCHLDV8psguHrAvwV_imjlyaRXk0/?igsh=MWJkbWtmcXBzdjJzeg==" target="_blank" class="recipe-link link-instagram">📸 Mushroom soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies + 2 Boiled Egg</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Muskmelon Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Curd Rice + veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dosa + Radish Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvC_289McXC/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Radish chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Veg Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapahi + Veg Kuruma</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Ct5iRKht0PwhKDMN4c4zLYAhJc376SX-bwYpM00/?igsh=OWxlNjRlY21sejhk" target="_blank" class="recipe-link link-instagram">📸 Veg kuruma</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Tomato Chutney</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Jeera Rice + Channa Gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Csm5V8Us7ny/?igsh=OXF6NjVkbTE2cDJp" target="_blank" class="recipe-link link-instagram">📸 Jeera Rice</a> <a href="https://www.instagram.com/reel/C2wCZyhRNwC/?igsh=MXRyaGV3aXRzcm9kZg==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Milk + Fruit</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Veg Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies + Keerai</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Milk + 2 Banana</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 13</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Ragi Dosa + Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvMEEofpPj_/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Ragi dosa</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Corn Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Egg/Channa gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cvam3VDuV4RH9OxwL6om2Y8hL_P7jdt5u_B9OU0/?igsh=bDlsZHh2MHhjemZk" target="_blank" class="recipe-link link-instagram">📸 Egg Gravy</a> <a href="https://www.instagram.com/reel/C2wCZyhRNwCTbblbZrXYYYSfCAcVEstJqSVHBQ0/?igsh=a2VxaDBycDR1cWls" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Oats Masala Kanji</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DDg8-5vSq2F/?igsh=MW91aTFhZTE0MzZzdQ==" target="_blank" class="recipe-link link-instagram">📸 Oats Masala Kanji</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Protien Soup</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/KFd-qYtO1s4?si=8gT9RJGvT04KIiw0" target="_blank" class="recipe-link link-youtube">▶️ Protien Soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Millet + Dal + Veggies</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C8yXFkBRXGI93Lwbh5B-hzxfbbZyWUn7wssS0U0/?igsh=b3FsamkzNGUwb3Br" target="_blank" class="recipe-link link-instagram">📸 Dal</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Black Milk</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DCiefOeyWWr/?igsh=Y3hrMndyMmdhanV3" target="_blank" class="recipe-link link-instagram">📸 Black Milk</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Soya gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C2zv-OzRQpW/?igsh=aWttMmE3bXJwMzI4" target="_blank" class="recipe-link link-instagram">📸 Soya Gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Mushroom Salad</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C09IxCVxjD8JKJ4UcYkK36GhnKPGAcDjmJ0TsI0/?igsh=NWE5eWZjeXBlNzVy" target="_blank" class="recipe-link link-instagram">📸 Mushroom Salad</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">ABC Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Moongdal Kitchadi + Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtfiJZ-t6bCkztfbKxu-mb_AZU4N0x7xpdqTOc0/?igsh=MWFmc3Q0Z2NqYm16cQ==" target="_blank" class="recipe-link link-instagram">📸 Moongdal Khichdi</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fig milkshake</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Channa Salad</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DTAWmzTgQo8/?igsh=amFhdGptYTh4amRh" target="_blank" class="recipe-link link-instagram">📸 Channa Salad</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Coconut Rice + Onion Tomato thokku</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Ctjd5ouNpTm/?igsh=MTB3eXJqeWV3ZTk5cA==" target="_blank" class="recipe-link link-instagram">📸 Coconut Rice</a> <a href="https://www.instagram.com/reel/CvUv_6zsLa2/?igsh=dTNlYTNwZzh5Zmxy" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Poha Upma</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cwu-amuRPep/?igsh=Nm5oZGlidW50cGRy" target="_blank" class="recipe-link link-instagram">📸 Poha Upma</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Rajma Curry</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwtnWJ9Rvcg/?igsh=OTc3MW51aHRjZGUw" target="_blank" class="recipe-link link-instagram">📸 Rajma Curry</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Golden Milk</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwNPnTdBTg7/?igsh=NHliNWtxc3Q5c3Rm" target="_blank" class="recipe-link link-instagram">📸 Golden Milk</a></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 14</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">CMC Leaves Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cv4Mmmkg4iseFDiRtiWP5aQwmN-QnIlz38sn1M0/?igsh=anFkc2xudWFjdGR2" target="_blank" class="recipe-link link-instagram">📸 CMC Soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Thattapayaru Sadam</td>
+      <td class="prep-links"><a href="https://youtube.com/shorts/hlKlNBakpFw?si=IbQ84qN-F5BFRaeC" target="_blank" class="recipe-link link-youtube">▶️ Thattapayaru Sadam</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Oats Uthappam +Chutney</td>
+      <td class="prep-links"><a href="https://youtu.be/cnexvg9jNos?si=ZlQGHMrqr1HlzRhK" target="_blank" class="recipe-link link-youtube">▶️ Oats Uthappam</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Aloo Chapathi + Raita</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CuOeugauOZn/?igsh=MW5oN3Bhdm" target="_blank" class="recipe-link link-instagram">📸 Aloo chapati</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Almond Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtJeOuHrQKd/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Almond chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Sweet Potato</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Red Rice + Veggies + Keerai</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Pista Milkshake</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Palak/ Brokoli Soup</td>
+      <td class="prep-links"><a href="https://youtu.be/o3WfGGCVDGA?si=HLE5gDuzimYXeVwf" target="_blank" class="recipe-link link-youtube">▶️ Brocoli Soup</a> <a href="https://www.instagram.com/reel/Cty9THXt_QJpDy_tAGDojHUJSC3JkEtB03Z2yM0/?igsh=NG9rNHNmYW8wem04" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Oats Pongal + Dal</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C8qgXRZxdPc/?igsh=c2kxaTNpdnA4YnVu" target="_blank" class="recipe-link link-instagram">📸 Oats Pongal</a> <a href="https://www.instagram.com/reel/C8yXFkBRXGI/?igsh=MTZoMXFqMWZwZDZybg==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Ragi Malt</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CsiK1iyv4XN/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Ragi malt</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">ABC Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chappathi + Butter BeansGravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cwe3vzAhGjN/?igsh=MTU2MWg1dGM0aXhxaQ==" target="_blank" class="recipe-link link-instagram">📸 Butter bean gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Banana Stem Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwIbe2ghHok/?igsh=emtkcnB4bnU3bXJn" target="_blank" class="recipe-link link-instagram">📸 Banana stem soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies + Keerai</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Poha Dosa + Chutney</td>
+      <td class="prep-links"><a href="https://youtu.be/VrRjKowrzCY?si=Z09qmLNVkWGEYE1i" target="_blank" class="recipe-link link-youtube">▶️ Poha Dosa</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Veg kotu</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dosa + Mint Chutney</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 15</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Banana Stem Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwIbe2ghHok/?igsh=emtkcnB4bnU3bXJn" target="_blank" class="recipe-link link-instagram">📸 Banana stem soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Oats Pongal + Dal</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C8qgXRZxdPc/?igsh=c2kxaTNpdnA4YnVu" target="_blank" class="recipe-link link-instagram">📸 Oats Pongal</a> <a href="https://www.instagram.com/reel/C8yXFkBRXGI/?igsh=MTZoMXFqMWZwZDZybg==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Milkshake</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">ABC Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chappathi + Butter BeansGravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cwe3vzAhGjN/?igsh=MTU2MWg1dGM0aXhxaQ==" target="_blank" class="recipe-link link-instagram">📸 Butter bean gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Ragi Dosa + Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvMEEofpPj_Zv8jp8J9EgAGER43TxXFNr0y_Vo0/?igsh=MXByMW9oMDNkNmh5bg==" target="_blank" class="recipe-link link-instagram">📸 Ragi Dosa</a> <a href="https://www.instagram.com/reel/CtZVG6jrsewGY37EDrWDOkUZgT3258kaoGtYWY0/?igsh=NmVwbW5sZHFteW13" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Curd Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Rice + Veggies + Keerai</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Makkana Dosa + Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C9ocSN5RMTg/?igsh=dHNqNXZ6d2R6OWI0" target="_blank" class="recipe-link link-instagram">📸 Makhana dosa</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Aloo Chapathi</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CuOeugauOZn/?igsh=MW5oN3Bhdm" target="_blank" class="recipe-link link-instagram">📸 Aloo chapati</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Mint Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtZVG6jrsew/?igsh=MWthZ203ejZua2xseA==" target="_blank" class="recipe-link link-instagram">📸 Mint chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Kambu Malt</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CuyE6XPL3mu/?igsh=MWhsZmg2anJuazFidg==" target="_blank" class="recipe-link link-instagram">📸 Kambu malt</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Ghee Rice + veg Kootu</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dry Fruit Milkshake</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvJM15lJEdd/?igsh=MW9lZTU2aG95bzdscA==" target="_blank" class="recipe-link link-instagram">📸 Dry fruit milkshake</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Veg Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtVdXNMJDED/?igsh=YmFldGNjc3N0dm5u" target="_blank" class="recipe-link link-instagram">📸 Veg soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Mixed Dal Dosa +Chutney</td>
+      <td class="prep-links"><a href="https://youtu.be/bXi0SNE-pzo?si=9a6agkEGCdEofL_2" target="_blank" class="recipe-link link-youtube">▶️ Mixed Dal dosa</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Oats Masala Kanji</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DDg8-5vSq2F/?igsh=MW91aTFhZTE0MzZzdQ==" target="_blank" class="recipe-link link-instagram">📸 Oats Masala Kanji</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Veg Pulav + Raita</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CZwW5IGOF-Q/?igsh=MTV1MDF5c3Ntd2JheQ==" target="_blank" class="recipe-link link-instagram">📸 Veg pulav</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="week-header"><td colspan="5"><span class="week-badge">Week 16</span></td></tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Monday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Kollu Soup</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Coriander Rice + Veggies</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CsYONXNMn0G/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Mint rice</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Wheat Dosa + Radish Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CvC_289McXC/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Radish chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Tuesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapahi + Veg Kootu</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Milkshake</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Wednesday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Drumstick Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CzOm_xpxhwHMSGsEvrVAoWnGCoiXjPQpbV7Yys0/?igsh=dTcyczB2MWVvcjlr" target="_blank" class="recipe-link link-instagram">📸 Drumstick soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Multigrain Dosa + Dal</td>
+      <td class="prep-links"><a href="https://youtu.be/QWMZwnWjvnc?si=j5yP2Q4bISV6E_-e" target="_blank" class="recipe-link link-youtube">▶️ Multigrain Dosa</a> <a href="https://www.instagram.com/reel/C8yXFkBRXGI/?igsh=MTZoMXFqMWZwZDZybg==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Fruit Salad</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Thursday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Nuts</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Peas Gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/Cwe3vzAhGjN/?igsh=MTU2MWg1dGM0aXhxaQ==" target="_blank" class="recipe-link link-instagram">📸 Peas Gravy</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dosa + Mint Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtZVG6jrsew/?igsh=MWthZ203ejZua2xseA==" target="_blank" class="recipe-link link-instagram">📸 Mint chutney</a></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Friday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Butter Milk</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Black gram Kanji + Dal + Veggies</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Milk + 1 Fruit</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Saturday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Banana Stem Soup</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CwIbe2ghHok/?igsh=emtkcnB4bnU3bXJn" target="_blank" class="recipe-link link-instagram">📸 Banana stem soup</a></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Chapathi + Egg/Soya gravy</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/C2zv-OzRQpW/?igsh=aWttMmE3bXJwMzI4" target="_blank" class="recipe-link link-instagram">📸 Soya Gravy</a> <a href="https://www.instagram.com/reel/Cvam3VDuV4R/?igsh=MXhmMzE1M21sYmJoaQ==" target="_blank" class="recipe-link link-instagram">📸 Instagram</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Dry Fig Milkshake</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-breakfast">
+      <td class="day-cell" rowspan="3"><div class="day-name">Sunday</div></td>
+      <td class="meal-time"><span class="meal-badge meal-badge-breakfast">🌅 Breakfast</span></td>
+      <td class="food-item">Detox Juice</td>
+      <td class="prep-links"></td>
+    </tr>
+<tr class="meal-row meal-lunch">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-lunch">☀️ Lunch</span></td>
+      <td class="food-item">Mushroom Pulav + Raita</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/DDpFq_0y69k/?igsh=MWk0cHFlcmVqbTZsbg==" target="_blank" class="recipe-link link-instagram">📸 Mushroom Pulav</a></td>
+    </tr>
+<tr class="meal-row meal-dinner">
+      
+      <td class="meal-time"><span class="meal-badge meal-badge-dinner">🌙 Dinner</span></td>
+      <td class="food-item">Idly + Almond Chutney</td>
+      <td class="prep-links"><a href="https://www.instagram.com/reel/CtJeOuHrQKd/?igshid=MzRlODBiNWFlZA==" target="_blank" class="recipe-link link-instagram">📸 Almond chutney</a></td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function filterMeals(type) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  const rows = document.querySelectorAll('.meal-row');
+  rows.forEach(row => {
+    if (type === 'all') {
+      row.classList.remove('hidden');
+    } else if (type === 'haslinks') {
+      const hasLink = row.querySelector('.recipe-link');
+      row.classList.toggle('hidden', !hasLink);
+    } else {
+      const badge = row.querySelector('.meal-badge');
+      const mealType = badge ? badge.textContent.trim().toLowerCase() : '';
+      row.classList.toggle('hidden', !mealType.includes(type));
+    }
+  });
+
+  // Hide week-headers where all meal-rows are hidden
+  document.querySelectorAll('.week-header').forEach(wh => {
+    let sib = wh.nextElementSibling;
+    let allHidden = true;
+    while (sib && !sib.classList.contains('week-header')) {
+      if (sib.classList.contains('meal-row') && !sib.classList.contains('hidden')) {
+        allHidden = false; break;
+      }
+      sib = sib.nextElementSibling;
+    }
+    wh.classList.toggle('all-hidden', allHidden);
+  });
+}
+
+// Scroll to top button
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+});
+</script>
+</body>
+</html>
